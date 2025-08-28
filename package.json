@@ -1,0 +1,26 @@
+{
+  "name": "@rtpaulino/data-wrapper",
+  "version": "0.0.1",
+  "description": "Easily work with unknown data types with typescript",
+  "license": "MIT",
+  "author": "Rafael Paulino <rafael@paulino.dev>",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node -r ts-node/register --test test/**/*.spec.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "publish": "npm run build && npm publish"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.20",
+    "@types/node": "^22.18.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-organize-imports": "^4.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
