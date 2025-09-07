@@ -1,5 +1,5 @@
 // TODO: use lodash.get instead to reduce dist/ size
-import { get } from 'lodash';
+import { get, merge } from 'lodash';
 import { Nullable } from './types';
 
 export class DataWrapper {
@@ -146,6 +146,39 @@ export class DataWrapper {
     } else {
       return null;
     }
+  }
+
+  /**
+   * Useful to provide default values for objects.
+   * It will set the defaults using lodash merge (deep assign).
+   * @param defaultValue U
+   * @returns
+   */
+  withDefault(defaultValue: Record<string, unknown>): DataWrapper {
+    if (this.isNil()) {
+      return new DataWrapper(defaultValue);
+    }
+
+    if (!this.isObject()) {
+      throw new TypeError(
+        `Expected object to apply default, got ${this.nativeType}`,
+      );
+    }
+
+    return new DataWrapper(merge({}, defaultValue, this.value));
+  }
+
+  /**
+   * Parse object using a Zod schema.
+   * @param schema
+   * @returns
+   */
+  parseZod<T>(schema: { parse: (data: unknown) => T }): Nullable<T> {
+    if (this.isNil()) {
+      return this.value;
+    }
+
+    return schema.parse(this.value);
   }
 }
 
