@@ -1,6 +1,6 @@
 {
   "name": "@rtpaulino/data-wrapper",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Easily work with unknown data types with typescript",
   "license": "MIT",
   "author": "Rafael Paulino <rafael@paulino.dev>",

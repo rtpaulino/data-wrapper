@@ -138,14 +138,9 @@ export class DataWrapper {
   /**
    * Useful to pull data from object.
    * @param key a new DataWrapper instance for a given key within an object.
-   * If not an object, will return null.
    */
-  get(key: string): Nullable<DataWrapper> {
-    if (this.isObject()) {
-      return new DataWrapper(get(this.value, key));
-    } else {
-      return null;
-    }
+  get(key: string): DataWrapper {
+    return new DataWrapper(this.isObject() ? get(this.value, key) : undefined);
   }
 
   /**
