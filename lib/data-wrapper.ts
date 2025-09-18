@@ -135,6 +135,24 @@ export class DataWrapper {
     return Math.floor(numberValue);
   }
 
+  asArray(): DataWrapper[] {
+    if (this.isNil()) {
+      return [];
+    }
+
+    if (this.isArray()) {
+      return this.value.map((item) => new DataWrapper(item));
+    }
+
+    throw new TypeError(`Expected array, got ${this.nativeType}`);
+  }
+
+  asStringArray(): string[] {
+    return this.asArray()
+      .map((dw) => dw.asString())
+      .filter((s): s is string => !!s);
+  }
+
   /**
    * Useful to pull data from object.
    * @param key a new DataWrapper instance for a given key within an object.
@@ -268,5 +286,29 @@ export class StrictDataWrapper extends DataWrapper {
     } else {
       throw new TypeError(`Expected object, got ${this.nativeType}`);
     }
+  }
+
+  asArray(): DataWrapper[] {
+    if (this.isArray()) {
+      return this.value.map((item) => new DataWrapper(item));
+    }
+
+    throw new TypeError(`Expected array, got ${this.nativeType}`);
+  }
+
+  asStringArray(): string[] {
+    if (this.isArray()) {
+      const badItemIndex = this.value.findIndex(
+        (item) => typeof item !== 'string',
+      );
+      if (badItemIndex >= 0) {
+        throw new TypeError(
+          `Expected array to contain only strings, but found ${typeof this.value[badItemIndex]}.`,
+        );
+      }
+      return this.value as string[];
+    }
+
+    throw new TypeError(`Expected array, got ${this.nativeType}`);
   }
 }
